@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://xi4h6bbmximc"]
+
+[ext_resource type="Script" uid="uid://bm32nohb2sw36" path="res://scenes/game_level.gd" id="1_h3dka"]
+
+[node name="GameLevel" type="Node2D" unique_id=2720850]
+script = ExtResource("1_h3dka")
+
+[node name="Sky" type="ColorRect" parent="." unique_id=1615854623]
+offset_right = 1152.0
+offset_bottom = 300.0
+mouse_filter = 1
+color = Color(0.05882353, 0.21568628, 1, 1)
+
+[node name="Ground" type="ColorRect" parent="." unique_id=894064901]
+offset_top = 290.0
+offset_right = 1152.0
+offset_bottom = 690.0
+mouse_filter = 1
+color = Color(0.23921569, 0.16862746, 0.12156863, 1)
+
+[node name="Entities" type="Node2D" parent="." unique_id=274287961]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=890022556]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD" unique_id=275643364]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Lbl_Credits" type="Label" parent="HUD/HBoxContainer" unique_id=1135627172]
+layout_mode = 2
+text = "Credits: 500$"
+
+[node name="Lbl_Price" type="Label" parent="HUD/HBoxContainer" unique_id=333911747]
+layout_mode = 2
+text = "$12.00"
+
+[node name="Lbl_Tank" type="Label" parent="HUD/HBoxContainer" unique_id=635830590]
+layout_mode = 2
+text = "0/1000"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=1865134372]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = 50.0
+offset_right = 150.0
+offset_bottom = 50.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BtnDouser" type="Button" parent="HUD/VBoxContainer" unique_id=229283255]
+layout_mode = 2
+text = "Douser (50$)"
+
+[node name="BtnRig" type="Button" parent="HUD/VBoxContainer" unique_id=1240341121]
+layout_mode = 2
+text = "Rig ($150)"
+
+[node name="BtnPipe" type="Button" parent="HUD/VBoxContainer" unique_id=344639254]
+layout_mode = 2
+text = "Pipe"
+
+[node name="BtnSell" type="Button" parent="HUD/VBoxContainer" unique_id=637787298]
+layout_mode = 2
+text = "Sell ($250)"
+
+[connection signal="pressed" from="HUD/VBoxContainer/BtnDouser" to="." method="_on_btn_douser_pressed"]
+[connection signal="pressed" from="HUD/VBoxContainer/BtnRig" to="." method="_on_btn_rig_pressed"]
+[connection signal="pressed" from="HUD/VBoxContainer/BtnPipe" to="." method="_on_btn_pipe_pressed"]
+[connection signal="pressed" from="HUD/VBoxContainer/BtnSell" to="." method="_on_btn_sell_pressed"]

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://ck70ov4idvb6"]
+
+[ext_resource type="Script" uid="uid://cbaqdhvlix3pf" path="res://scenes/galaxy_map.gd" id="1_4dj1w"]
+
+[node name="GalaxyMap" type="Control" unique_id=351403266]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4dj1w")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2103115229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.039215688, 0.05490196, 0.078431375, 1)
+
+[node name="stars" type="Node2D" parent="." unique_id=1727449805]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1772449066]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="title" type="Label" parent="VBoxContainer" unique_id=757357281]
+layout_mode = 2
+text = "Star Map Sector 7G"
+
+[node name="LblCredits" type="Label" parent="VBoxContainer" unique_id=1907595067]
+layout_mode = 2
+text = "Credits: 0"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=139106427]
+layout_mode = 2
+
+[node name="BtnPlanet1" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=52054453]
+layout_mode = 2
+text = "Planet 1"
+
+[node name="BtnPlanet2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1664789273]
+layout_mode = 2
+text = "Planet 2"
+
+[node name="BtnPlanet3" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1508427941]
+layout_mode = 2
+text = "Planet 3"
+
+[node name="BtnBack" type="Button" parent="VBoxContainer" unique_id=105461709]
+layout_mode = 2
+text = "Back"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/BtnPlanet1" to="." method="_on_btn_planet_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/BtnPlanet2" to="." method="_on_btn_planet_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/BtnPlanet3" to="." method="_on_btn_planet_3_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnBack" to="." method="_on_btn_back_pressed"]

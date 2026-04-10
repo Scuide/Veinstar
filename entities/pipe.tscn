@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dle3q8k6qerx0"]
+
+[node name="Pipe" type="Node2D" unique_id=754942646]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1436111908]
+
+[node name="Line2D" type="Line2D" parent="." unique_id=628116524]

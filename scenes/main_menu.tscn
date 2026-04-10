@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dsjbxp5qt5spj"]
+
+[ext_resource type="Script" uid="uid://8h115xiqmlft" path="res://scenes/main_menu.gd" id="1_l6cm7"]
+
+[node name="MainMenu" type="Control" unique_id=697677946]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1060968081]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.039215688, 0.05490196, 0.078431375, 1)
+
+[node name="stars" type="Node2D" parent="." unique_id=208698974]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=787186702]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.5
+offset_top = -62.0
+offset_right = 64.5
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="title" type="Label" parent="VBoxContainer" unique_id=94485718]
+layout_mode = 2
+text = "VEINSTAR"
+
+[node name="subtitle" type="Label" parent="VBoxContainer" unique_id=1050248122]
+layout_mode = 2
+text = "VEINSTAR"
+
+[node name="gap" type="Control" parent="VBoxContainer" unique_id=2066950433]
+layout_mode = 2
+
+[node name="Button_LoadGame" type="Button" parent="VBoxContainer" unique_id=607296638]
+layout_mode = 2
+text = "Load Savegame"
+
+[node name="Button_New" type="Button" parent="VBoxContainer" unique_id=362052634]
+layout_mode = 2
+text = "New Expidition"
+
+[connection signal="pressed" from="VBoxContainer/Button_LoadGame" to="." method="_on_button_load_game_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button_New" to="." method="_on_button_new_pressed"]
