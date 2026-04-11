@@ -14,22 +14,58 @@ var drag_line: Line2D = null
 
 @onready var lbl_credits = $HUD/HBoxContainer/Lbl_Credits
 @onready var lbl_price = $HUD/HBoxContainer/Lbl_Price
-@onready var lbl_tank = $HUD/HBoxContainer/Lbl_Tank
 @onready var entities = $Entities
+@onready var event_manager = preload("res://autoloads/event_manager.gd") # Not a real preload, but for logic reference
 
 func _ready():
 	update_hud()
 	generate_pockets(5)
+	# Connect to EventManager signals (assuming it's an Autoload/Singleton in Godot)
+	EventManager.price_crash.connect(_on_event_price_crash)
+	EventManager.pipe_burst.connect(_on_event_pipe_burst)
+	
 	var timer = Timer.new()
 	timer.wait_time = 4.0
 	timer.timeout.connect(_on_price_timer)
 	timer.autostart = true
 	add_child(timer)
 
+	# Difficulty Scaling Loop: Check every 30s to update difficulty based on credits
+	var diff_timer = Timer.new()
+	diff_timer.wait_time = 30.0
+	diff_timer.autostart = true
+	diff_timer.timeout.connect(_update_difficulty_logic)
+	add_child(diff_timer)
+
+func _on_event_price_crash(new_price: float):
+	market_price = new_price
+	update_hud()
+	# Visual feedback for price crash could be added here (e.g., screen shake or red flash)
+
+func _on_event_pipe_burst(_pos: Vector2):
+	print("Game Level: Pipe burst event received!")
+	# Visual feedback for the burst
+	var burst_indicator = ColorRect.new()
+	burst_indicator.size = Vector2(100, 100)
+	burst_indicator.position = _pos - Vector2(50, 50)
+	burst_indicator.color = Color(1, 0, 0, 0.4) # Transparent Red
+	entities.add_child(burst_indicator)
+	
+	# Animate the burst effect (fade out)
+	var tween = create_tween()
+	tween.tween_property(burst_indicator, "modulate:a", 0.0, 1.5)
+	tween.finished.connect(func(): burst_indicator.queue_free())
+
+	# Logic to temporarily disable extraction or increase costs
+	# For now, we just simulate the visual/log impact.
+
+
 func update_hud():
 	lbl_credits.text = "Credits: $%d" % credits
 	lbl_price.text = "Price: $%.2f" % market_price
-	lbl_tank.text = "Tank: %d / %d" % [tank_current, tank_max]
+	if lbl_tank != null:
+		lbl_tank.text = "Tank: %d / %d" % [tank_current, tank_max]
+
 
 func _on_price_timer():
 	market_price = clampf(market_price + randf_range(-1.5, 1.5), 6.0, 25.0)
